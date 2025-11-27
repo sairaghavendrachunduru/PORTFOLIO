@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Name - Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo"><span class="red"> Sai Raghavendra</span></div>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">HOME</a></li>
+      <li><a href="#bio">BIO</a></li>
+      <li><a href="#portfolio">PORTFOLIO</a></li>
+      <li><a href="#skills">SKILLS</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
+    <div class="mode-toggle">
+      <input type="checkbox" id="mode"/>
+      <label for="mode"></label>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h1>I BELIEVE IN</h1>
+      <h2>EAT(); SLEEP(); CODE(); REPEAT();</h2>
+    </div>
+  </section>
+
+  <!-- Bio Section -->
+  <section id="bio" class="bio">
+    <div class="container">
+      <h1>Sai Raghavendra <span class="red"></span></h1>
+      <div class="bio-content">
+        <img src="./assets/WhatsApp Image 2025-11-11 at 19.26.13_d549eac3.jpg" alt="Your Photo" class="profile-pic"/>
+        <div class="bio-text">
+          <p>I’m Sai Raghavendra, a final-year Integrated M.Tech student in Computer Science Engineering (Computational and Data Science) at VIT Bhopal.</p>
+          <p>I’m comfortable with Python, SQL, JavaScript, React, HTML/CSS, Power BI, and Tableau, and I hold Coursera certifications in Applied Machine Learning and Data Visualization with Python. Beyond academics, I sharpen my problem-solving on competitive coding platforms and have led my college cricket team to back-to-back inter-college championships.</p>
+          <p>I am currently on the lookout for a challenging role to build products that make a difference.</p>
+          <a href="./MY_Resume.pdf" class="btn-resume" download>Download My Resume</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="portfolio">
+    <div class="container">
+      <h1>PORTFOLIO</h1>
+      <hr>
+      <p class="subtitle">Some of my best projects so far</p>
+      <div class="projects">
+        <div class="project-card">
+          
+          <h3>CRYPTOCURRENCY TRACKER</h3>
+          <p>Built a full-stack ReactJS dashboard that displays real-time cryptocurrency prices, interactive charts, and market trends using the CoinGecko API. Added user authentication and a personalized wishlist feature for seamless tracking.</p>
+        </div>
+        <div class="project-card">
+          
+          <h3>UDEMY COURSE RECOMMENDATION SYSTEM</h3>
+          <p>Developed a Python-based recommendation system that suggests the best Udemy courses based on user interests and preferences. Implemented a custom ranking algorithm and integrated course data retrieval for accurate, personalized results.</p>
+        </div>
+        <div class="project-card">
+          
+          <h3>FIFA WORLD CUP DASHBOARD</h3>
+          <p>Created an interactive Tableau dashboard visualizing 90+ years of FIFA World Cup data (matches, goals, players, teams).</p>
+        </div>
+        <!-- Add more cards as needed -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="skills">
+    <div class="container">
+      <h1>SKILLS</h1>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3>TECHNICAL SKILLS</h3>
+          <div class="skill"><span>HTML</span><div class="bar"><div style="width:90%"></div></div></div>
+          <div class="skill"><span>CSS</span><div class="bar"><div style="width:85%"></div></div></div>
+          <div class="skill"><span>Python</span><div class="bar"><div style="width:80%"></div></div></div>
+          <div class="skill"><span>SQL</span><div class="bar"><div style="width:75%"></div></div></div>
+          <div class="skill"><span>POWER BI</span><div class="bar"><div style="width:70%"></div></div></div>
+          <div class="skill"><span>TABLEAU</span><div class="bar"><div style="width:70%"></div></div></div>
+
+        </div>
+        <div class="skill-category">
+          <h3>LANGUAGES</h3>
+          <div class="skill"><span>Telugu</span><div class="bar"><div style="width:95%"></div></div></div>
+          <div class="skill"><span>English</span><div class="bar"><div style="width:90%"></div></div></div>
+          <div class="skill"><span>Hindi</span><div class="bar"><div style="width:70%"></div></div></div>
+          <div class="skill"><span>Tamil</span><div class="bar"><div style="width:35%"></div></div></div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h1>CONTACT</h1>
+      <form>
+        <input type="text" placeholder="ENTER YOUR NAME" required />
+        <input type="email" placeholder="ENTER YOUR EMAIL" required />
+        <textarea placeholder="ENTER YOUR MESSAGE" rows="1" required></textarea>
+        <button type="submit" class="btn-send">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Active nav link
+    window.addEventListener('scroll', () => {
+      let current = '';
+      const sections = document.querySelectorAll('section');
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (scrollY >= sectionTop) current = section.getAttribute('id');
+      });
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href').slice(1) === current) link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
